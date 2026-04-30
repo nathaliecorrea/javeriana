@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AUA FIT × Pontificia Universidad Javeriana Cali. Propuesta exclusiva de fitness acuático premium para el Centro Deportivo.">
+<title>AUA FIT × Javeriana Cali — Bienestar Acuático Universitario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     AUA FIT × JAVERIANA — BRAND SYSTEM
+     Framework APPLE · Manual de marca oficial
+     ============================================ */
+  :root {
+    /* CORE brand — manual de marca oficial */
+    --aua-blue:      #003dfc;
+    --aua-blue-lt:   #008bd2;
+    --aua-blue-soft: #b6dcf1;
+    --aua-blue-mist: #d8e9f4;
+    --aua-gray:      #878787;
+
+    /* Canvas derivados de marca — navy profundo, nunca negro puro */
+    --aua-canvas:     #030920;   /* navy casi negro — base principal */
+    --aua-canvas-2:   #050D2E;   /* navy medio — secciones alternas */
+    --aua-canvas-3:   #07163D;   /* navy medio-claro — tarjetas */
+    --aua-deep:       #020617;   /* navy deeper — hero, cta, pricing */
+    --aua-black:      #000814;   /* negro con tinte azul — nunca puro */
+
+    --aua-line:      rgba(184, 220, 241, 0.08);
+    --aua-line-2:    rgba(184, 220, 241, 0.16);
+    --aua-text:      #F5F8FC;
+    --aua-text-dim:  #8FA0BA;
+    --aua-white:     #FFFFFF;
+
+    --f-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-accent:  'Source Sans 3', 'Inter', sans-serif;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--aua-canvas);
+    color: var(--aua-text);
+    font-family: var(--f-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--aua-blue); color: white; }
+
+  /* ============ LAYOUT ============ */
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+  .container-narrow { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+  .container-wide { max-width: 1520px; margin: 0 auto; padding: 0 32px; }
+
+  section { position: relative; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 32px;
+    background: rgba(3, 9, 32, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--aua-line);
+    transition: all 0.5s var(--ease);
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    transition: opacity 0.3s, transform 0.4s var(--ease);
+  }
+  .nav-logo:hover { opacity: 1; transform: scale(1.05); }
+  .nav-meta {
+    display: flex; align-items: center; gap: 28px;
+    font-family: var(--f-accent);
+    font-size: 13px; font-weight: 500;
+    color: var(--aua-text-dim);
+    letter-spacing: 0.04em;
+  }
+  .nav-ref {
+    padding: 6px 12px;
+    border: 1px solid var(--aua-line-2);
+    border-radius: 100px;
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 768px) {
+    .nav-meta .nav-partner { display: none; }
+  }
+
+  /* ============ HERO — VIDEO CINEMATOGRÁFICO ============ */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    background: var(--aua-deep);
+    padding-top: 140px;
+    padding-bottom: 112px;
+  }
+  .hero-video-wrap {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .hero-video {
+    position: absolute; top: 50%; left: 50%;
+    min-width: 100%; min-height: 100%;
+    width: auto; height: auto;
+    transform: translate(-50%, -50%) scale(1.02);
+    object-fit: cover;
+    filter: brightness(0.58) contrast(1.05) saturate(1.15);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 25% 35%, rgba(0,61,252,0.28) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(0,139,210,0.18) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(2,6,23,0.45) 0%, rgba(3,9,32,0.2) 40%, rgba(3,9,32,0.98) 100%);
+    pointer-events: none;
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity: 0.06; mix-blend-mode: overlay; pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    width: 100%;
+    padding: 0 32px;
+    max-width: 1320px; margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    font-family: var(--f-accent);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--aua-white);
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 1.2s var(--ease-out) 0.3s forwards;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: #00E676; box-shadow: 0 0 12px #00E676;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+
+  .hero-title {
+    font-family: var(--f-display);
+    font-size: clamp(44px, 7.5vw, 108px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    color: var(--aua-white);
+    max-width: 14ch;
+    margin-bottom: 28px;
+    padding-top: 0.05em;
+    opacity: 0; animation: fadeUp 1.4s var(--ease-out) 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--aua-blue-lt) 0%, var(--aua-blue-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.82);
+    max-width: 52ch;
+    margin-bottom: 56px;
+    opacity: 0; animation: fadeUp 1.4s var(--ease-out) 0.7s forwards;
+  }
+
+  /* Meta row: 3 datos + CTA alineados en una sola banda */
+  .hero-meta-row {
+    display: grid;
+    grid-template-columns: repeat(3, auto) 1fr;
+    align-items: end;
+    gap: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(184,220,241,0.18);
+    opacity: 0; animation: fadeUp 1.4s var(--ease-out) 0.9s forwards;
+  }
+  @media (max-width: 900px) {
+    .hero-meta-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 40px;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero-meta-row { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  .hero-meta-item .label {
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(184,220,241,0.65);
+    margin-bottom: 8px;
+  }
+  .hero-meta-item .value {
+    font-size: 15px; font-weight: 500;
+    color: var(--aua-white);
+    line-height: 1.35;
+  }
+
+  /* CTA pill — reemplaza el scroll-hint flotante */
+  .hero-cta {
+    justify-self: end;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px 14px 24px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(184,220,241,0.25);
+    border-radius: 100px;
+    color: var(--aua-white);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.4s var(--ease);
+    white-space: nowrap;
+  }
+  .hero-cta:hover {
+    background: var(--aua-white);
+    color: var(--aua-deep);
+    border-color: var(--aua-white);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -12px rgba(0,139,210,0.45);
+  }
+  .hero-cta svg {
+    width: 14px; height: 14px;
+    transition: transform 0.4s var(--ease);
+  }
+  .hero-cta:hover svg { transform: translateY(3px); }
+
+  @media (max-width: 900px) {
+    .hero-cta { justify-self: start; grid-column: 1 / -1; margin-top: 12px; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ EYEBROW / SECTION HEADERS ============ */
+  .eyebrow {
+    font-family: var(--f-accent);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  .eyebrow-dark {
+    color: var(--aua-blue);
+  }
+  h2.section-title {
+    font-family: var(--f-display);
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+    color: var(--aua-white);
+    margin-bottom: 28px;
+    max-width: 18ch;
+  }
+  h2.section-title em {
+    font-style: normal;
+    color: var(--aua-text-dim);
+  }
+  .section-lead {
+    font-size: clamp(17px, 1.3vw, 20px);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--aua-text-dim);
+    max-width: 58ch;
+  }
+
+  /* ============ INTRO / MANIFESTO ============ */
+  .manifesto {
+    padding: 160px 0 140px;
+    background: var(--aua-canvas);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .manifesto::before {
+    content: ''; position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 80px;
+    background: linear-gradient(180deg, transparent, var(--aua-blue-lt));
+  }
+  .manifesto-text {
+    font-family: var(--f-display);
+    font-size: clamp(28px, 3.2vw, 48px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+    max-width: 22ch;
+  }
+  .manifesto-text em {
+    font-style: normal;
+    color: var(--aua-text-dim);
+  }
+  .manifesto-text b {
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--aua-blue-lt) 0%, #4FB7E8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ============ CONCEPT GRID ============ */
+  .concept {
+    padding: 140px 0;
+    background: var(--aua-canvas-2);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .concept::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--aua-blue-lt), transparent);
+    opacity: 0.4;
+  }
+  .concept-head {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    margin-bottom: 100px;
+  }
+  @media (max-width: 900px) {
+    .concept-head { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .disciplines {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 1280px) { .disciplines { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 860px)  { .disciplines { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px)  { .disciplines { grid-template-columns: 1fr; } }
+
+  .discipline {
+    aspect-ratio: 4/5;
+    position: relative; overflow: hidden;
+    border-radius: 16px;
+    background: var(--aua-canvas-3);
+    border: 1px solid var(--aua-line);
+    transition: transform 0.6s var(--ease), border-color 0.4s;
+    cursor: pointer;
+  }
+  .discipline:hover {
+    transform: translateY(-4px);
+    border-color: var(--aua-line-2);
+  }
+  .discipline-img {
+    position: absolute; inset: 0;
+    object-fit: cover; width: 100%; height: 100%;
+    filter: brightness(0.75) saturate(1.05);
+    transition: transform 1.2s var(--ease-out), filter 0.6s;
+  }
+  .discipline:hover .discipline-img {
+    transform: scale(1.06);
+    filter: brightness(0.9) saturate(1.1);
+  }
+  .discipline-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(2,6,23,0.1) 0%,
+      rgba(5,13,46,0.4) 55%,
+      rgba(3,9,32,0.96) 100%);
+  }
+  .discipline-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px;
+    z-index: 2;
+  }
+  .discipline-num {
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; color: var(--aua-blue-lt);
+    margin-bottom: 8px;
+  }
+  .discipline-name {
+    font-family: var(--f-display);
+    font-size: 24px; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+    margin-bottom: 6px;
+  }
+  .discipline-tag {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+  }
+
+  /* ============ SCIENCE ============ */
+  .science {
+    padding: 160px 0;
+    background: var(--aua-canvas);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .science::after {
+    content: ''; position: absolute;
+    bottom: -1px; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--aua-blue-lt), transparent);
+    opacity: 0.3;
+  }
+  .science-head { margin-bottom: 100px; text-align: center; }
+  .science-head .eyebrow, .science-head .section-title { margin-left: auto; margin-right: auto; text-align: center; max-width: unset; }
+  .science-head .section-title { margin: 0 auto 28px; max-width: 18ch; }
+  .science-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--aua-line);
+    border: 1px solid var(--aua-line);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) { .science-grid { grid-template-columns: 1fr; } }
+
+  .sci-card {
+    padding: 56px 40px;
+    background: var(--aua-canvas);
+    display: flex; flex-direction: column;
+    gap: 24px;
+    transition: background 0.5s;
+  }
+  .sci-card:hover { background: var(--aua-canvas-2); }
+  .sci-num {
+    font-family: var(--f-display);
+    font-size: 56px; font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, var(--aua-blue-lt), var(--aua-blue-soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .sci-card h3 {
+    font-family: var(--f-display);
+    font-size: 24px; font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+  }
+  .sci-card p {
+    font-size: 15px; line-height: 1.6;
+    color: var(--aua-text-dim);
+  }
+  .sci-bullets {
+    list-style: none; display: flex; flex-direction: column; gap: 10px;
+    margin-top: auto; padding-top: 20px;
+    border-top: 1px solid var(--aua-line);
+  }
+  .sci-bullets li {
+    font-size: 13px; color: var(--aua-text);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sci-bullets li::before {
+    content: ''; width: 4px; height: 4px;
+    background: var(--aua-blue-lt);
+    border-radius: 50%;
+  }
+
+  /* ============ VALIDATION — EL RECAP ES EL HÉROE ============ */
+  .validation {
+    padding: 140px 0;
+    background: var(--aua-deep);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .validation::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(0,61,252,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(0,139,210,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .validation > * { position: relative; z-index: 1; }
+  .validation-head {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .validation-head .section-title { margin: 0 auto 28px; max-width: 22ch; }
+  .validation-head .section-lead { margin: 0 auto; }
+
+  .recap-frame {
+    position: relative;
+    max-width: 1040px; margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow:
+      0 0 0 1px rgba(184,220,241,0.1),
+      0 30px 80px -20px rgba(0,61,252,0.35),
+      0 50px 120px -30px rgba(0,0,20,0.7);
+    background: var(--aua-black);
+  }
+  .recap-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Estilo Apple-grade para controles nativos del video — Webkit/Blink */
+  .recap-video::-webkit-media-controls-panel {
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
+  }
+  .recap-video::-webkit-media-controls-enclosure {
+    border-radius: 0 0 20px 20px;
+  }
+  @media (max-width: 720px) {
+    .recap-frame { border-radius: 14px; aspect-ratio: 16 / 10; }
+  }
+  .recap-label {
+    position: absolute; top: 24px; left: 24px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 100px;
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: white; z-index: 2;
+  }
+  .recap-label::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: #FF3B30; box-shadow: 0 0 10px #FF3B30;
+  }
+
+  .validation-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 80px;
+    background: var(--aua-line);
+    border: 1px solid var(--aua-line);
+    border-radius: 16px; overflow: hidden;
+  }
+  @media (max-width: 900px) { .validation-stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .validation-stats { grid-template-columns: 1fr; } }
+
+  .stat {
+    padding: 40px 28px;
+    background: var(--aua-canvas);
+    text-align: center;
+  }
+  .stat-value {
+    font-family: var(--f-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--aua-white);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .stat-value em {
+    font-style: normal;
+    color: var(--aua-blue-lt);
+  }
+  .stat-label {
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--aua-text-dim);
+  }
+
+  /* ============ GALERÍA APPLE-STYLE (asymmetric stagger) ============ */
+  .gallery {
+    padding: 140px 0;
+    background: var(--aua-canvas);
+    border-top: 1px solid var(--aua-line);
+  }
+  .gallery-head { text-align: center; margin-bottom: 80px; }
+  .gallery-head .section-title { margin: 0 auto 20px; max-width: 22ch; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 120px;
+    gap: 16px;
+  }
+  .g-item {
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--aua-canvas-3);
+    border: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+  }
+  .g-item:hover img { transform: scale(1.04); }
+
+  .g-1 { grid-column: span 7; grid-row: span 4; }
+  .g-2 { grid-column: span 5; grid-row: span 2; }
+  .g-3 { grid-column: span 5; grid-row: span 2; }
+  .g-4 { grid-column: span 4; grid-row: span 3; }
+  .g-5 { grid-column: span 4; grid-row: span 3; }
+  .g-6 { grid-column: span 4; grid-row: span 3; }
+
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+    .g-1, .g-2, .g-3, .g-4, .g-5, .g-6 { grid-column: span 1; grid-row: span 1; }
+    .g-1 { grid-column: span 2; grid-row: span 2; }
+  }
+
+  /* ============ MODELO DUAL-SHIFT ============ */
+  .dual-shift {
+    padding: 160px 0;
+    background: var(--aua-canvas-2);
+    border-top: 1px solid var(--aua-line);
+  }
+  .dual-head { max-width: 780px; margin-bottom: 80px; }
+  .shifts {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .shifts { grid-template-columns: 1fr; } }
+  .shift {
+    padding: 48px 40px;
+    background: linear-gradient(145deg, var(--aua-canvas-3) 0%, var(--aua-canvas) 100%);
+    border: 1px solid var(--aua-line);
+    border-radius: 20px;
+    position: relative; overflow: hidden;
+  }
+  .shift::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--aua-blue), var(--aua-blue-lt));
+  }
+  .shift-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--aua-line);
+    margin-bottom: 28px;
+  }
+  .shift-title {
+    font-family: var(--f-display);
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+  }
+  .shift-tag {
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+  }
+  .block-row {
+    display: flex; gap: 24px; padding: 18px 0;
+    border-bottom: 1px solid var(--aua-line);
+    align-items: flex-start;
+  }
+  .block-row:last-child { border-bottom: none; }
+  .block-num {
+    font-family: var(--f-display);
+    font-size: 13px; font-weight: 700;
+    color: var(--aua-blue-lt);
+    min-width: 110px;
+    flex-shrink: 0;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+  .block-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .block-info .b-title {
+    font-size: 15px; font-weight: 600; color: var(--aua-white);
+    margin-bottom: 4px;
+  }
+  .block-info .b-desc {
+    font-size: 13px; color: var(--aua-text-dim);
+    line-height: 1.55;
+  }
+
+  /* ============ INVERSIÓN / PRICING ============ */
+  .pricing {
+    padding: 160px 0;
+    background: var(--aua-canvas);
+    border-top: 1px solid var(--aua-line);
+  }
+  .pricing-head { text-align: center; margin-bottom: 80px; }
+  .pricing-head .section-title { margin: 0 auto 20px; max-width: 22ch; }
+
+  .plans {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+
+  .plan {
+    padding: 56px 44px 48px;
+    background: linear-gradient(160deg, var(--aua-canvas-3) 0%, var(--aua-canvas-2) 100%);
+    border: 1px solid var(--aua-line);
+    border-radius: 24px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.5s, transform 0.5s var(--ease);
+  }
+  .plan:hover { transform: translateY(-3px); border-color: var(--aua-line-2); }
+  .plan-recommended {
+    border: 1px solid rgba(0, 139, 210, 0.45);
+    background:
+      linear-gradient(160deg, rgba(0,61,252,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, var(--aua-canvas-3) 0%, var(--aua-canvas-2) 100%);
+  }
+  .plan-recommended::before {
+    content: 'Recomendado';
+    position: absolute; top: 24px; right: 24px;
+    padding: 6px 12px;
+    background: var(--aua-blue);
+    color: white;
+    font-family: var(--f-accent);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    border-radius: 100px;
+  }
+  .plan-name {
+    font-family: var(--f-accent);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+    margin-bottom: 12px;
+  }
+  .plan-cadence {
+    font-family: var(--f-display);
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+    margin-bottom: 32px;
+  }
+  .plan-price-row {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .plan-price {
+    font-family: var(--f-display);
+    font-size: clamp(36px, 4.2vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--aua-white);
+    line-height: 1;
+  }
+  .plan-price-suffix {
+    font-size: 15px; color: var(--aua-text-dim);
+  }
+  .plan-unit {
+    font-size: 14px; color: var(--aua-text-dim);
+    margin-bottom: 8px;
+  }
+  .plan-unit b { color: var(--aua-blue-lt); font-weight: 600; }
+  .plan-prepago {
+    font-size: 14px; color: var(--aua-text);
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--aua-line);
+    border-radius: 10px;
+    margin: 24px 0 32px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px;
+  }
+  .plan-prepago b { color: var(--aua-white); font-weight: 600; }
+  .plan-prepago span {
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #00E676;
+  }
+  .plan-features {
+    list-style: none; display: flex; flex-direction: column; gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--aua-line);
+  }
+  .plan-features li {
+    font-size: 14px; color: var(--aua-text);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .plan-features li::before {
+    content: ''; margin-top: 8px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--aua-blue-lt);
+    flex-shrink: 0;
+  }
+  .plan-features .premium::before { background: #FFD700; box-shadow: 0 0 8px rgba(255,215,0,0.5); }
+
+  /* ============ VALUE TABLE ============ */
+  .value-table {
+    margin-top: 80px; max-width: 980px;
+    margin-left: auto; margin-right: auto;
+    background: var(--aua-canvas-2);
+    border: 1px solid var(--aua-line);
+    border-radius: 16px; overflow: hidden;
+  }
+  .vt-title {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--aua-line);
+    font-family: var(--f-accent);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+  }
+  .vt-table { width: 100%; border-collapse: collapse; }
+  .vt-table th {
+    padding: 18px 24px;
+    text-align: left;
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--aua-text-dim);
+    background: rgba(184,220,241,0.03);
+    border-bottom: 1px solid var(--aua-line);
+  }
+  .vt-table td {
+    padding: 20px 24px;
+    font-size: 15px; color: var(--aua-text);
+    border-bottom: 1px solid var(--aua-line);
+  }
+  .vt-table tr:last-child td { border-bottom: none; }
+  .vt-table td.retail { color: var(--aua-text-dim); text-decoration: line-through; }
+  .vt-table td.highlight {
+    color: var(--aua-blue-lt); font-weight: 600;
+  }
+  .vt-table td.premium { color: var(--aua-white); font-weight: 600; }
+
+  /* ============ DEAL HERO — el corazón del modelo ============ */
+  .deal-hero {
+    margin: 0 auto 80px;
+    max-width: 1080px;
+    padding: 72px 56px;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(0,61,252,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,139,210,0.18) 0%, transparent 55%),
+      linear-gradient(160deg, var(--aua-canvas-3) 0%, var(--aua-deep) 100%);
+    border: 1px solid rgba(0, 139, 210, 0.35);
+    border-radius: 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(184, 220, 241, 0.04),
+      0 40px 100px -20px rgba(0, 61, 252, 0.25);
+  }
+  .deal-hero::before {
+    content: ''; position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 70%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--aua-blue-lt), transparent);
+  }
+  .deal-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(0, 139, 210, 0.12);
+    border: 1px solid rgba(0, 139, 210, 0.35);
+    border-radius: 100px;
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+    margin-bottom: 48px;
+  }
+  .deal-numbers {
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .deal-number { text-align: center; }
+  .deal-figure {
+    font-family: var(--f-display);
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--aua-white);
+    margin-bottom: 16px;
+  }
+  .deal-primary .deal-figure {
+    background: linear-gradient(135deg, var(--aua-blue-lt) 0%, var(--aua-blue-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .deal-caption {
+    font-family: var(--f-accent);
+    font-size: 13px; font-weight: 500;
+    color: var(--aua-text-dim);
+    letter-spacing: 0.06em;
+    max-width: 22ch; margin: 0 auto;
+    line-height: 1.45;
+  }
+  .deal-divider {
+    font-family: var(--f-display);
+    font-size: 40px; font-weight: 300;
+    color: var(--aua-blue-lt);
+    opacity: 0.6;
+  }
+  .deal-sub {
+    font-size: 14px;
+    color: var(--aua-text-dim);
+    padding-top: 28px;
+    border-top: 1px solid var(--aua-line);
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 720px) {
+    .deal-hero { padding: 56px 28px; }
+    .deal-divider { display: none; }
+    .deal-numbers { gap: 32px; flex-direction: column; }
+  }
+
+  /* ============ RESPONSIBILITY GRID ============ */
+  .responsibility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 900px) {
+    .responsibility-grid { grid-template-columns: 1fr; }
+  }
+  .responsibility-col {
+    padding: 48px 40px;
+    background: linear-gradient(160deg, var(--aua-canvas-3) 0%, var(--aua-canvas-2) 100%);
+    border: 1px solid var(--aua-line);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .resp-aua::before,
+  .resp-jav::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .resp-aua::before {
+    background: linear-gradient(90deg, var(--aua-blue), var(--aua-blue-lt));
+  }
+  .resp-jav::before {
+    background: linear-gradient(90deg, var(--aua-blue-lt), var(--aua-blue-soft));
+  }
+  .resp-header {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--aua-line);
+  }
+  .resp-tag {
+    display: inline-block;
+    font-family: var(--f-accent);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+    margin-bottom: 12px;
+  }
+  .resp-tag-alt { color: var(--aua-blue-soft); }
+  .resp-title {
+    font-family: var(--f-display);
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--aua-white);
+  }
+  .resp-list {
+    list-style: none;
+    display: flex; flex-direction: column;
+    gap: 18px;
+  }
+  .resp-list li {
+    font-size: 14px; line-height: 1.55;
+    color: var(--aua-text-dim);
+    padding-left: 26px;
+    position: relative;
+  }
+  .resp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 14px; height: 2px;
+    background: var(--aua-blue-lt);
+  }
+  .resp-list li b {
+    color: var(--aua-white);
+    font-weight: 600;
+    display: inline;
+  }
+  .resp-highlight {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: rgba(0, 139, 210, 0.08);
+    border: 1px solid rgba(0, 139, 210, 0.25);
+    border-radius: 14px;
+    display: flex; align-items: center;
+    gap: 20px;
+  }
+  .resp-zero {
+    font-family: var(--f-display);
+    font-size: 48px; font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--aua-blue-lt);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .resp-highlight span:last-child {
+    font-size: 13px;
+    color: var(--aua-text);
+    line-height: 1.45;
+  }
+
+  /* ============ PROJECTION TABLE ============ */
+  .projection-wrap {
+    margin-top: 0; margin-bottom: 80px; max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+    background: var(--aua-canvas-2);
+    border: 1px solid var(--aua-line);
+    border-radius: 16px; overflow: hidden;
+  }
+  .projection-table td .note {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--aua-text-dim);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .scenario-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .scenario-conservative { background: var(--aua-gray); }
+  .scenario-real { background: var(--aua-blue-lt); }
+  .scenario-success {
+    background: var(--aua-blue-lt);
+    box-shadow: 0 0 12px var(--aua-blue-lt);
+  }
+  .scenario-premium td {
+    background: linear-gradient(90deg, rgba(0, 139, 210, 0.08), transparent);
+  }
+  .projection-note {
+    padding: 18px 32px;
+    font-family: var(--f-accent);
+    font-size: 11px;
+    color: var(--aua-text-dim);
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--aua-line);
+    background: rgba(184, 220, 241, 0.02);
+  }
+
+  /* ============ BONUS GRID ============ */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 1000px) {
+    .bonus-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .bonus-grid { grid-template-columns: 1fr; }
+  }
+  .bonus-card {
+    padding: 32px 28px;
+    background: rgba(184, 220, 241, 0.03);
+    border: 1px solid var(--aua-line);
+    border-radius: 16px;
+    transition: all 0.4s var(--ease);
+  }
+  .bonus-card:hover {
+    background: rgba(0, 139, 210, 0.06);
+    border-color: rgba(0, 139, 210, 0.3);
+    transform: translateY(-2px);
+  }
+  .bonus-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(0, 139, 210, 0.12);
+    border: 1px solid rgba(0, 139, 210, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--aua-blue-lt);
+    margin-bottom: 20px;
+  }
+  .bonus-icon svg { width: 20px; height: 20px; }
+  .bonus-title {
+    font-family: var(--f-display);
+    font-size: 16px; font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--aua-white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .bonus-desc {
+    font-size: 13px;
+    color: var(--aua-text-dim);
+    line-height: 1.5;
+  }
+
+  /* ============ PARTNER / AUTHORITY ============ */
+  .authority {
+    padding: 160px 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(0,61,252,0.10) 0%, transparent 55%),
+      var(--aua-canvas-2);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .auth-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px; align-items: center;
+  }
+  @media (max-width: 900px) { .auth-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  .auth-visual {
+    aspect-ratio: 4/5;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--aua-line);
+  }
+  .auth-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .auth-body .section-title { margin-bottom: 32px; }
+  .auth-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .auth-feature {
+    padding: 24px 20px;
+    border: 1px solid var(--aua-line);
+    border-radius: 12px;
+    background: rgba(184,220,241,0.03);
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .auth-feature:hover {
+    border-color: rgba(0,139,210,0.35);
+    background: rgba(0,139,210,0.06);
+  }
+  .auth-feature .num {
+    font-family: var(--f-display);
+    font-size: 32px; font-weight: 800;
+    color: var(--aua-blue-lt);
+    letter-spacing: -0.03em;
+    line-height: 1; margin-bottom: 10px;
+  }
+  .auth-feature .lbl {
+    font-size: 13px; color: var(--aua-text-dim);
+    line-height: 1.5;
+  }
+
+  /* ============ CTA FINAL ============ */
+  .cta-final {
+    padding: 180px 0 140px;
+    background: var(--aua-deep);
+    border-top: 1px solid var(--aua-line);
+    position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute;
+    top: -40%; left: 50%; transform: translateX(-50%);
+    width: 1100px; height: 1100px;
+    background: radial-gradient(circle, rgba(0,61,252,0.25) 0%, rgba(0,139,210,0.12) 35%, transparent 65%);
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .cta-final::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--aua-blue-lt), transparent);
+    opacity: 0.5;
+  }
+  .cta-inner {
+    text-align: center; position: relative; z-index: 2;
+    max-width: 980px; margin: 0 auto;
+  }
+  /* Eyebrow minimalista reemplaza al logo */
+  .cta-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-bottom: 40px;
+    font-family: var(--f-accent);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--aua-blue-lt);
+  }
+  .cta-eyebrow::before, .cta-eyebrow::after {
+    content: ''; width: 36px; height: 1px;
+    background: var(--aua-blue-lt);
+    opacity: 0.6;
+  }
+  .cta-title {
+    font-family: var(--f-display);
+    font-size: clamp(40px, 5.4vw, 72px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    color: var(--aua-white);
+    margin-bottom: 32px;
+    max-width: 20ch; margin-left: auto; margin-right: auto;
+  }
+  .cta-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--aua-blue-lt) 0%, var(--aua-blue-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub {
+    font-size: 18px; color: var(--aua-text-dim);
+    max-width: 56ch; margin: 0 auto 56px;
+    line-height: 1.6;
+  }
+  .cta-buttons {
+    display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn {
+    padding: 18px 32px;
+    font-family: var(--f-body);
+    font-size: 15px; font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 100px;
+    transition: all 0.4s var(--ease);
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-primary {
+    background: var(--aua-white);
+    color: var(--aua-deep);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px -8px rgba(0,139,210,0.45);
+    background: var(--aua-blue-soft);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--aua-white);
+    border-color: var(--aua-line-2);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.3);
+  }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ============ FOOTER — Apple-grade minimal ============ */
+  .footer {
+    padding: 72px 0 56px;
+    background: var(--aua-black);
+    border-top: 1px solid var(--aua-line);
+    position: relative;
+  }
+  .footer::before {
+    content: ''; position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 40%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,139,210,0.3), transparent);
+  }
+  .footer-inner {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 32px;
+  }
+
+  /* Isotipo como firma centrada */
+  .footer-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.7;
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .footer-logo:hover {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  /* Social icons — estilo Apple footer */
+  .footer-social {
+    display: flex; align-items: center;
+    gap: 8px;
+  }
+  .footer-social a {
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--aua-line);
+    color: var(--aua-text-dim);
+    transition: all 0.4s var(--ease);
+  }
+  .footer-social a:hover {
+    color: var(--aua-white);
+    border-color: rgba(0,139,210,0.5);
+    background: rgba(0,139,210,0.08);
+    transform: translateY(-2px);
+  }
+  .footer-social svg { width: 18px; height: 18px; }
+
+  /* Copyright minimal */
+  .footer-copyright {
+    font-family: var(--f-accent);
+    font-size: 11px;
+    color: var(--aua-text-dim);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .footer-copyright span {
+    color: var(--aua-blue-lt);
+    font-weight: 600;
+  }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    .container, .container-narrow, .container-wide { padding: 0 20px; }
+    .manifesto, .concept, .science, .validation, .gallery,
+    .dual-shift, .pricing, .authority, .cta-final { padding-top: 96px; padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <img src="assets/logos/isotipo-clean.png" alt="AUA FIT" class="nav-logo">
+    <div class="nav-meta">
+      <span class="nav-partner">Propuesta exclusiva</span>
+      <span class="nav-ref">AUA-JAV-2026-01</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO — VIDEO CINEMATOGRÁFICO ============ -->
+<header class="hero">
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/images/hero-poster-master.jpg">
+      <source src="assets/videos/recap-hero.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Fitness acuático premium <em>para el campus Javeriano.</em></h1>
+    <p class="hero-sub">
+      Una alianza para convertir la piscina del Centro Deportivo en el primer epicentro
+      universitario de bienestar acuático con certificación internacional en Colombia.
+    </p>
+
+    <div class="hero-meta-row">
+      <div class="hero-meta-item">
+        <div class="label">Atención</div>
+        <div class="value">Ana María Soto Gil · Directora</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Modelo</div>
+        <div class="value">Revenue-share · Cero inversión Javeriana</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Referencia</div>
+        <div class="value">Operamos este modelo en InterContinental Cali</div>
+      </div>
+      <a href="#modelo" class="hero-cta">
+        Ver modelo de ingresos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="manifesto">
+  <div class="container-narrow">
+    <p class="manifesto-text reveal">
+      <em>No alquilamos su piscina.</em> <b>La convertimos en un activo que genera ingresos al Centro Deportivo Javeriano</b> — sin que ustedes muevan un solo cupo.
+    </p>
+  </div>
+</section>
+
+<!-- ============ EL CONCEPTO / DISCIPLINAS ============ -->
+<section class="concept" id="concept">
+  <div class="container">
+    <div class="concept-head">
+      <div class="reveal">
+        <div class="eyebrow">El concepto</div>
+        <h2 class="section-title">Cinco experiencias. <em>Una plataforma.</em></h2>
+      </div>
+      <div class="reveal">
+        <p class="section-lead">
+          Sobre plataformas flotantes de alta tecnología, la comunidad Javeriana desafía cuerpo
+          y mente en sesiones de Pilates, Yoga, Power, HIIT y Rumba. Todo esto sobre el agua, con fisioterapeutas
+          certificados como guía permanente.
+        </p>
+      </div>
+    </div>
+
+    <div class="disciplines">
+      <div class="discipline reveal">
+        <img src="assets/images/hero-yoga-fusion.jpg" alt="Yoga Fusion" class="discipline-img">
+        <div class="discipline-overlay"></div>
+        <div class="discipline-content">
+          <div class="discipline-num">01</div>
+          <div class="discipline-name">Yoga Fusion</div>
+          <div class="discipline-tag">Equilibrio y presencia plena</div>
+        </div>
+      </div>
+      <div class="discipline reveal">
+        <img src="assets/images/hero-pilates-core.jpg" alt="Pilates Core" class="discipline-img">
+        <div class="discipline-overlay"></div>
+        <div class="discipline-content">
+          <div class="discipline-num">02</div>
+          <div class="discipline-name">Pilates Core</div>
+          <div class="discipline-tag">Control postural absoluto</div>
+        </div>
+      </div>
+      <div class="discipline reveal">
+        <img src="assets/images/hero-power-strength.jpg" alt="Power Strength" class="discipline-img">
+        <div class="discipline-overlay"></div>
+        <div class="discipline-content">
+          <div class="discipline-num">03</div>
+          <div class="discipline-name">Power Strength</div>
+          <div class="discipline-tag">Fuerza funcional real</div>
+        </div>
+      </div>
+      <div class="discipline reveal">
+        <img src="assets/images/hero-07-hiit-intercontinental.jpg" alt="HIIT Revolution" class="discipline-img">
+        <div class="discipline-overlay"></div>
+        <div class="discipline-content">
+          <div class="discipline-num">04</div>
+          <div class="discipline-name">HIIT Revolution</div>
+          <div class="discipline-tag">Máxima intensidad · Mínimo riesgo</div>
+        </div>
+      </div>
+      <div class="discipline reveal" data-modality="rumba">
+        <img src="assets/images/hero-evidencia.jpg" alt="AquaRUMBA" class="discipline-img">
+        <div class="discipline-overlay"></div>
+        <div class="discipline-content">
+          <div class="discipline-num">05</div>
+          <div class="discipline-name">AquaRUMBA</div>
+          <div class="discipline-tag">Alta quema calórica · Ritmo y energía</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIENCIA / BIOMECÁNICA ============ -->
+<section class="science">
+  <div class="container">
+    <div class="science-head reveal">
+      <div class="eyebrow">La ciencia detrás</div>
+      <h2 class="section-title">La ingeniería <em>del bienestar acuático.</em></h2>
+      <p class="section-lead" style="margin: 0 auto;">
+        El AquaBOARD no es una tendencia. Es biomecánica aplicada: cada sesión activa hasta
+        un 40% más de musculatura que el entrenamiento convencional en tierra.
+      </p>
+    </div>
+
+    <div class="science-grid">
+      <div class="sci-card reveal">
+        <div class="sci-num">01</div>
+        <h3>Activación propioceptiva</h3>
+        <p>La inestabilidad del agua obliga al sistema nervioso a una activación neuromuscular continua, reclutando grupos musculares que el gym no alcanza.</p>
+        <ul class="sci-bullets">
+          <li>Core profundo: activación constante</li>
+          <li>Equilibrio y coordinación avanzados</li>
+          <li>Neuroplasticidad acelerada</li>
+        </ul>
+      </div>
+      <div class="sci-card reveal">
+        <div class="sci-num">02</div>
+        <h3>Impacto cero, resultado máximo</h3>
+        <p>El agua absorbe hasta el 90% del peso corporal, eliminando el estrés articular sin sacrificar intensidad. Para todos los cuerpos.</p>
+        <ul class="sci-bullets">
+          <li>Apto para todos los niveles y edades</li>
+          <li>Recuperación activa acelerada</li>
+          <li>Menor riesgo de lesión vs. gym</li>
+        </ul>
+      </div>
+      <div class="sci-card reveal">
+        <div class="sci-num">03</div>
+        <h3>Versatilidad total</h3>
+        <p>Una sola plataforma, cinco disciplinas. Yoga, Pilates, Power, HIIT y Rumba: cada una con identidad propia.</p>
+        <ul class="sci-bullets">
+          <li>Yoga Fusion · Pilates Core</li>
+          <li>Power Strength · HIIT Revolution</li>
+          <li>AquaRUMBA · Grupos de 9 personas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALIDACIÓN — EL RECAP COMO HÉROE ============ -->
+<section class="validation">
+  <div class="container">
+    <div class="validation-head reveal">
+      <div class="eyebrow">Validación previa</div>
+      <h2 class="section-title">El éxito <em>ya ocurrió en su piscina.</em></h2>
+      <p class="section-lead" style="margin: 0 auto;">
+        No vendemos una promesa. Escalamos un éxito comprobado en su propia infraestructura,
+        con su propia comunidad universitaria.
+      </p>
+    </div>
+
+    <div class="recap-frame reveal">
+      <div class="recap-label">Recap · 10 ABR 2026</div>
+      <video class="recap-video" muted autoplay loop playsinline controls preload="auto" poster="assets/images/hero-03-formation.jpg" disablepictureinpicture controlslist="nodownload">
+        <source src="assets/videos/recap-hero.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+
+    <div class="validation-stats">
+      <div class="stat reveal">
+        <div class="stat-value"><em>9</em></div>
+        <div class="stat-label">Plataformas desplegadas</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-value">60<em>min</em></div>
+        <div class="stat-label">Duración por sesión</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-value">100<em>%</em></div>
+        <div class="stat-label">Aforo completo</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Incidentes registrados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA APPLE-STYLE ============ -->
+<section class="gallery">
+  <div class="container-wide">
+    <div class="gallery-head reveal">
+      <div class="eyebrow">Documento visual</div>
+      <h2 class="section-title">La evidencia <em>en el agua.</em></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="g-item g-1 reveal"><img src="assets/images/hero-03-formation.jpg" alt="Sesión completa AquaBOARD Javeriana"></div>
+      <div class="g-item g-2 reveal"><img src="assets/images/hero-aquarumba.jpg" alt="Trabajo de equilibrio dinámico"></div>
+      <div class="g-item g-3 reveal"><img src="assets/images/hero-06-coach.jpg" alt="Yoga sobre plataforma"></div>
+      <div class="g-item g-4 reveal"><img src="assets/images/hero-01-warmup.jpg" alt="Equipamiento profesional"></div>
+      <div class="g-item g-5 reveal"><img src="assets/images/hero-02-plank.jpg" alt="Formación plank"></div>
+      <div class="g-item g-6 reveal"><img src="assets/images/hero-05-equipment.jpg" alt="Equipo de trabajo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO DUAL-SHIFT ============ -->
+<section class="dual-shift">
+  <div class="container">
+    <div class="dual-head reveal">
+      <div class="eyebrow">Arquitectura operativa</div>
+      <h2 class="section-title">Cinco perfiles. <em>Una piscina como hub estratégico del sur de Cali.</em></h2>
+      <p class="section-lead">Operación de jornada extendida lunes a viernes con horarios diferenciados por perfil, más jornada matutina los sábados. La piscina del Centro Deportivo Javeriano se convierte en el epicentro acuático premium de Pance, Ciudad Jardín y Valle del Lili, sin afectar la operación regular del campus. <b style="color: var(--aua-white);">Máximo 9 personas por sesión</b>, agendamiento controlado vía AUA FIT.</p>
+    </div>
+
+    <div class="shifts">
+      <div class="shift reveal">
+        <div class="shift-head">
+          <div class="shift-title">Comunidad Javeriana</div>
+          <div class="shift-tag">Tarifa preferencial · 5% + prioridad en agendamiento</div>
+        </div>
+        <div class="block-row">
+          <div class="block-num">PERFIL 01</div>
+          <div class="block-info">
+            <div class="b-title">Estudiantes</div>
+            <div class="b-desc">Pregrado, posgrado y maestría · ID institucional vigente</div>
+          </div>
+        </div>
+        <div class="block-row">
+          <div class="block-num">PERFIL 02</div>
+          <div class="block-info">
+            <div class="b-title">Docentes</div>
+            <div class="b-desc">Planta y cátedra · Beneficio bienestar laboral</div>
+          </div>
+        </div>
+        <div class="block-row">
+          <div class="block-num">PERFIL 03</div>
+          <div class="block-info">
+            <div class="b-title">Colaboradores</div>
+            <div class="b-desc">Personal administrativo y operativo de la Universidad</div>
+          </div>
+        </div>
+        <div class="block-row">
+          <div class="block-num">PERFIL 04</div>
+          <div class="block-info">
+            <div class="b-title">Egresados Javerianos</div>
+            <div class="b-desc">Carnet vigente · Mantiene vínculo con el alma mater</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shift reveal">
+        <div class="shift-head">
+          <div class="shift-title">AUA Members</div>
+          <div class="shift-tag">Comunidad premium · Sur de Cali</div>
+        </div>
+        <div class="block-row">
+          <div class="block-num">PERFIL 05</div>
+          <div class="block-info">
+            <div class="b-title">AUA Members · Premium Sur</div>
+            <div class="b-desc">Miembros externos de Pance, Ciudad Jardín, Valle del Lili y sector aledaño. Adultos, atletas en preparación y programa AUA Kids para desarrollo psicomotor avanzado en niños. Captados, gestionados y administrados 100% por AUA FIT.</div>
+          </div>
+        </div>
+        <div class="block-row" style="border-top: 1px solid rgba(0,139,210,0.18); margin-top: 4px; padding-top: 18px;">
+          <div class="block-num" style="color: var(--aua-white);">VALOR<br>ESTRATÉGICO</div>
+          <div class="block-info">
+            <div class="b-title">Hub Acuático del Sur</div>
+            <div class="b-desc">El Centro Deportivo Javeriano se posiciona como referente del bienestar acuático premium en el sur de la ciudad, con flujo controlado y curado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVERSIÓN — PRICING LIMPIO ============ -->
+<!-- ============ MODELO COMERCIAL — REVENUE SHARE ============ -->
+<section class="pricing" id="modelo">
+  <div class="container">
+    <div class="pricing-head reveal">
+      <div class="eyebrow">El modelo</div>
+      <h2 class="section-title">Partnership de ingresos. <em>Sin inversión. Sin riesgo.</em></h2>
+      <p class="section-lead" style="margin: 0 auto;">
+        Replicamos con ustedes el modelo ya probado con el Hotel InterContinental Cali. AUA FIT activa,
+        opera y comercializa el programa completo. La Javeriana recibe un pago por cada persona atendida.
+      </p>
+    </div>
+
+    <!-- El Deal Central: el corazón neuroventas -->
+    <div class="deal-hero reveal">
+      <div class="deal-badge">Modelo validado · Operación InterContinental Cali</div>
+      <div class="deal-numbers">
+        <div class="deal-number deal-primary">
+          <div class="deal-figure">$10.000</div>
+          <div class="deal-caption">abonados al Centro Deportivo<br>por cada usuario atendido</div>
+        </div>
+        <div class="deal-divider">+</div>
+        <div class="deal-number">
+          <div class="deal-figure">$0</div>
+          <div class="deal-caption">de inversión institucional<br>por parte de la Javeriana</div>
+        </div>
+      </div>
+      <div class="deal-sub">
+        Facturación mensual directa al Centro Deportivo · Auditable en dashboard en vivo · Sin riesgo operativo
+      </div>
+    </div>
+
+    <!-- Qué hace cada parte -->
+    <div class="responsibility-grid reveal">
+      <div class="responsibility-col resp-aua">
+        <div class="resp-header">
+          <div class="resp-tag">AUA FIT aporta</div>
+          <div class="resp-title">El 100% de la operación</div>
+        </div>
+        <ul class="resp-list">
+          <li><b>Equipo humano completo</b> · Fisioterapeutas certificados en metodología AquaBOARD por Aqua Body Strong®</li>
+          <li><b>Equipamiento total</b> · 9 plataformas reactivas + sistema de audio profesional</li>
+          <li><b>Motor comercial</b> · Venta, marketing digital, captación y fidelización</li>
+          <li><b>Plataforma de pagos</b> · Inscripción, cobro y facturación a usuarios finales</li>
+          <li><b>Logística integral</b> · Montaje, desmontaje y mantenimiento del equipamiento</li>
+          <li><b>Atención al cliente</b> · Reservas, soporte, PQRS, experiencia end-to-end</li>
+          <li><b>Reportería ejecutiva</b> · Dashboard mensual con NPS, asistencia y proyección</li>
+        </ul>
+      </div>
+
+      <div class="responsibility-col resp-jav">
+        <div class="resp-header">
+          <div class="resp-tag resp-tag-alt">La Javeriana aporta</div>
+          <div class="resp-title">Solo el espacio</div>
+        </div>
+        <ul class="resp-list">
+          <li><b>Uso de la piscina</b> · Lunes a viernes: 3 bloques AM y 3 bloques PM. Sábados: jornada matutina</li>
+          <li><b>Servicios básicos</b> · Agua, energía y mantenimiento regular de piscina</li>
+          <li><b>Accesos al campus</b> · Para usuarios inscritos en el programa</li>
+          <li><b>Exclusividad de categoría</b> · Ser único proveedor de fitness acuático del campus</li>
+        </ul>
+        <div class="resp-highlight">
+          <span class="resp-zero">$0</span>
+          <span>inversión inicial · Sin compromiso financiero · Sin riesgo operativo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proyección de ingresos (neuroventas: anclar el upside) -->
+    <div class="projection-wrap reveal">
+      <div class="vt-title">Proyección de ingresos para el Centro Deportivo Javeriano</div>
+      <table class="vt-table projection-table">
+        <thead>
+          <tr>
+            <th>Escenario</th>
+            <th>Ocupación</th>
+            <th>Usuarios/mes</th>
+            <th>Ingreso mensual</th>
+            <th>Ingreso semestral</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="scenario-dot scenario-conservative"></span>Conservador</td>
+            <td class="retail">50%</td>
+            <td class="retail">639</td>
+            <td class="highlight">$6.400.000<span class="note">· piso esperable</span></td>
+            <td class="highlight">$38.400.000</td>
+          </tr>
+          <tr>
+            <td><span class="scenario-dot scenario-real"></span>Realista</td>
+            <td>70%</td>
+            <td>895</td>
+            <td class="highlight">$8.950.000</td>
+            <td class="highlight">$53.700.000</td>
+          </tr>
+          <tr class="scenario-premium">
+            <td><span class="scenario-dot scenario-success"></span><b>Éxito</b></td>
+            <td class="premium">85%</td>
+            <td class="premium">1.086</td>
+            <td class="premium">$10.900.000</td>
+            <td class="premium">$65.400.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="projection-note">
+        Capacidad operativa máxima: <b style="color: var(--aua-white);">1.278 usuarios-sesión/mes</b> · 33 bloques semanales (6 lun-vie + 3 sáb AM) × 9 cupos × 4.3 semanas · Proyecciones combinan demanda interna Javeriana + AUA Members externos del sur de Cali
+      </div>
+    </div>
+
+    <!-- Anclajes adicionales (valor no monetario) -->
+    <div class="bonus-grid reveal">
+      <div class="bonus-card">
+        <div class="bonus-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="bonus-title">Wellness Corporativo Javeriano</div>
+        <div class="bonus-desc">Jornadas de bienestar, SST y activaciones para directivos, docentes y colaboradores. Eventos privados de <b style="color: var(--aua-white);">AquaFITNESS y AquaBOARD</b> con tarifa preferencial institucional, facturados al área de Talento Humano.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="bonus-title">AquaFITNESS Festival</div>
+        <div class="bonus-desc">Jornada especial periódica que combina la energía de la música, el movimiento sobre las tablas y un concepto musical curado distinto en cada edición. Marca la pauta y los <i>beats</i> de una clase <b style="color: var(--aua-white);">llena de diversión y movimiento</b>, fusionando fitness sobre y dentro del agua.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="bonus-title">Dashboard en vivo auditable</div>
+        <div class="bonus-desc">Asistencia, NPS, ingresos y proyección. Visibilidad total del rendimiento del activo.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7L9 18l-5-5"/></svg>
+        </div>
+        <div class="bonus-title">Contrato semestral renovable</div>
+        <div class="bonus-desc">Comenzamos en 21 días. Sin penalización por cierre forzoso o ajustes de calendario académico.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTORIDAD / PARTNER ============ -->
+<section class="authority">
+  <div class="container">
+    <div class="auth-grid">
+      <div class="auth-visual reveal">
+        <img src="assets/images/hero-06-coach.jpg" alt="Equipo AUA FIT en acción">
+      </div>
+      <div class="auth-body reveal">
+        <div class="eyebrow">El operador de confianza</div>
+        <h2 class="section-title">El modelo <em>ya está funcionando.</em></h2>
+        <p class="section-lead">
+          Operamos bajo este mismo esquema en el Hotel <b style="color: var(--aua-white);">InterContinental Cali</b>. Somos el único Hub Oficial en Colombia de <b style="color: var(--aua-white);">Aqua Body Strong®</b>. La Javeriana no sería el primer experimento — sería la siguiente prueba de concepto validada.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="num">5★</div>
+            <div class="lbl">Sede operativa en Hotel InterContinental Cali</div>
+          </div>
+          <div class="auth-feature">
+            <div class="num">#1</div>
+            <div class="lbl">Único Hub Oficial Aqua Body Strong® en Colombia</div>
+          </div>
+          <div class="auth-feature">
+            <div class="num">5</div>
+            <div class="lbl">Modalidades AquaBOARD certificadas internacionalmente</div>
+          </div>
+          <div class="auth-feature">
+            <div class="num">9</div>
+            <div class="lbl">Plataformas reactivas certificadas por sesión</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="container-narrow">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">AUA FIT × Javeriana Cali</div>
+
+      <h2 class="cta-title">
+        El Centro Deportivo Javeriano puede ser el único escenario del <em>programa de fitness acuático universitario más ambicioso de Colombia.</em>
+      </h2>
+
+      <p class="cta-sub">
+        No es solo una activación de piscina. Es la oportunidad de activar una categoría
+        experiencial nueva en el campus. Vigencia de propuesta: 30 días desde envío.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="https://wa.me/573000000000?text=Hola%20AUA%20FIT%2C%20soy%20Ana%20Mar%C3%ADa%20Soto%20de%20la%20Javeriana%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20sobre%20la%20propuesta%20AUA-JAV-2026-01" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a href="mailto:info@auafit.com?subject=Propuesta%20AUA-JAV-2026-01%20%C2%B7%20Centro%20Deportivo%20Javeriano&body=Hola%20equipo%20AUA%20FIT%2C%0A%0AHe%20revisado%20la%20propuesta%20AUA-JAV-2026-01%20para%20el%20Centro%20Deportivo%20Javeriano%20y%20quiero%20agendar%20una%20reuni%C3%B3n%20para%20avanzar.%0A%0AGracias." class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar correo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <img src="assets/logos/isotipo-clean.png" alt="AUA FIT" class="footer-logo">
+
+      <nav class="footer-social" aria-label="Canales de contacto AUA FIT">
+        <a href="https://www.auafit.com" target="_blank" rel="noopener" aria-label="Sitio web oficial auafit.com" title="auafit.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/auafit_oficial/" target="_blank" rel="noopener" aria-label="Instagram @auafit_oficial" title="@auafit_oficial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="mailto:info@auafit.com" aria-label="Enviar correo a info@auafit.com" title="info@auafit.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener" aria-label="WhatsApp AUA FIT" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="footer-copyright">
+        © 2026 <span>AUA FIT</span> · Movemos Vidas
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============ SCROLL REVEAL ============
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ============ NAV SHRINK ============
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.padding = '12px 32px';
+      nav.style.background = 'rgba(3, 9, 32, 0.88)';
+    } else {
+      nav.style.padding = '18px 32px';
+      nav.style.background = 'rgba(3, 9, 32, 0.72)';
+    }
+  });
+
+  // ============ SMOOTH SCROLL MANUAL ============
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#' || targetId.length < 2) return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ============ FORCE VIDEO AUTOPLAY — pro-grade ============
+  function attemptPlay(v) {
+    if (!v.paused) return;
+    // forzar requisitos del browser
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+
+    const tryPlay = () => {
+      const p = v.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          // Retry silencioso en próxima interacción del usuario
+          const retry = () => { v.muted = true; v.play().catch(() => {}); };
+          document.addEventListener('touchstart', retry, { once: true, passive: true });
+          document.addEventListener('click', retry, { once: true });
+          document.addEventListener('scroll', retry, { once: true, passive: true });
+          document.addEventListener('keydown', retry, { once: true });
+        });
+      }
+    };
+
+    // Si metadata aún no carga, esperar evento. Si ya cargó, ejecutar inmediato
+    if (v.readyState >= 2) {
+      tryPlay();
+    } else {
+      v.addEventListener('loadedmetadata', tryPlay, { once: true });
+      v.addEventListener('canplay', tryPlay, { once: true });
+      // forzar carga si no está cargando
+      if (v.preload !== 'auto') v.preload = 'auto';
+      try { v.load(); } catch(e) {}
+    }
+  }
+
+  // Autoplay inicial — espera a que el DOM esté listo
+  function initVideos() {
+    document.querySelectorAll('video').forEach(attemptPlay);
+  }
+
+  // Observer: reproducir cuando entra al viewport (Safari mobile friendly)
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) attemptPlay(e.target);
+    });
+  }, { threshold: 0.1, rootMargin: '50px' });
+  document.querySelectorAll('video').forEach(v => videoObserver.observe(v));
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVideos);
+  } else {
+    initVideos();
+  }
+  window.addEventListener('load', initVideos);
+
+  // Refuerzo: si por alguna razón el video se pausa solo, intentar reanudar
+  document.querySelectorAll('video').forEach(v => {
+    v.addEventListener('pause', () => {
+      // Solo reintentar si el usuario NO presionó pause manualmente
+      // (detectamos esto porque controls=true permite acción manual)
+      if (!v.dataset.userPaused && v.classList.contains('hero-video')) {
+        setTimeout(() => attemptPlay(v), 100);
+      }
+    });
+    // Marcar pausa manual del usuario en videos con controls
+    if (v.hasAttribute('controls')) {
+      v.addEventListener('click', () => { v.dataset.userPaused = '1'; });
+    }
+  });
+</script>
+
+</body>
+</html>
